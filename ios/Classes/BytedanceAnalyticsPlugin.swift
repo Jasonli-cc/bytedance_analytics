@@ -1,5 +1,6 @@
 import Flutter
 import UIKit
+import AppTrackingTransparency
 import BDASignalSDK
 
 // Keep lifecycle inputs in memory until Flutter confirms privacy consent.
@@ -21,8 +22,13 @@ private enum SignalLifecycle {
 
     static func start() {
         guard !started else { return }
-        // In the installed 1.0.6 source IDFA defaults to enabled.
-        BDASignalManager.enableIdfa(false)
+        let isTrackingAuthorized: Bool
+        if #available(iOS 14.0, *) {
+            isTrackingAuthorized = ATTrackingManager.trackingAuthorizationStatus == .authorized
+        } else {
+            isTrackingAuthorized = false
+        }
+        BDASignalManager.enableIdfa(isTrackingAuthorized)
         BDASignalManager.didFinishLaunching(options: connectionOptions == nil ? launchOptions : nil,
                                            connect: connectionOptions)
         started = true

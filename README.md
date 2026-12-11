@@ -14,7 +14,9 @@
 `FlutterSceneDelegate` 并继续转发 Flutter 的生命周期和 URL 路由。插件仅缓存
 启动参数和巨量直达链接，宿主应在用户同意隐私政策后调用 `initIOS` 和 `start`；
 `start` 才初始化 SDK 并发送启动事件。同一进程内重复调用不会重复发送启动事件。
-当前锁定的 BDASignalSDK 1.0.6 默认开启 IDFA 采集，插件显式关闭该开关。
+插件在 `start` 时读取系统 ATT 状态，仅在已授权时启用 IDFA 采集。
+宿主如需在本次启动上报中携带 IDFA，应先完成 ATT 授权流程，再调用 `start`。
+
 ### Android 初始化
 
 Android 使用 AppConvert 2.0.6，不需要 App ID。用户同意隐私政策后，在前台

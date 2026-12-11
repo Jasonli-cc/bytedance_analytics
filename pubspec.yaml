@@ -1,6 +1,6 @@
 name: bytedance_analytics
 description: "字节归因实现方案"
-version: 3.1.0
+version: 3.1.1
 homepage: https://github.com/LebranD/bytedance_analytics
 repository: https://github.com/LebranD/bytedance_analytics
 publish_to: https://pub.dev
